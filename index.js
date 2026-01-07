@@ -1,57 +1,51 @@
-// Handle Button Clicks
+// func
 
-// Function to change the background color when a button is clicked
 function changeBackgroundColor() {
-  // Implement the function to change background color
+  const r = Math.floor(Math.random() * 256)
+  const g = Math.floor(Math.random() * 256)
+  const b = Math.floor(Math.random() * 256)
+  document.body.style.backgroundColor = `rgb(${r}, ${g}, ${b})`
 }
 
-// Function to reset the background color when the body is double-clicked
 function resetBackgroundColor() {
-  // Implement the function to reset background color
+  document.body.style.backgroundColor = ''
 }
 
-// Capture Keyboard Input
-
-// Function to display the key pressed by the user
 function displayKeyPress(event) {
-  // Implement the function to display key pressed
+  const keyDisplay = document.getElementById('keyPressDisplay')
+  if (keyDisplay) keyDisplay.textContent = 'Key pressed: ' + event.key.toUpperCase()
 }
 
-// Process Text Input
-
-// Function to display user input in real-time
 function displayUserInput() {
-  // Implement the function to display user input
+  const inputField = document.getElementById('userInput')
+  const inputDisplay = document.getElementById('inputDisplay')
+  if (inputField && inputDisplay) {
+    inputDisplay.textContent = 'You typed: ' + inputField.value
+  }
 }
 
-// Attach Event Listeners
+//SETUP EVENTS
 function setupEventListeners() {
-// Attach event listener to change background color when the button is clicked
-  document
-    .getElementById('changeColorButton')
-    .addEventListener('click', changeBackgroundColor)
+  const colorBtn = document.getElementById('colorBtn')
+  const resetBtn = document.getElementById('resetBtn')
+  const inputField = document.getElementById('userInput')
 
-  // Attach event listener to reset background color when the body is double-clicked
-  document
-    .getElementById('resetColorButton')
-    .addEventListener('dblclick', resetBackgroundColor)
+  if (colorBtn) colorBtn.addEventListener('click', changeBackgroundColor)
+  if (resetBtn) resetBtn.addEventListener('dblclick', resetBackgroundColor)
+  if (inputField) inputField.addEventListener('input', displayUserInput)
 
-  // Attach event listener to display key pressed when a key is pressed down
-  document.addEventListener('keydown', displayKeyPress)
-
-  // Attach event listener to display user input in real-time as they type
-  document.getElementById('textInput').addEventListener('input', displayUserInput)
+  const keyDisplay = document.getElementById('keyPressDisplay')
+  if (keyDisplay) document.addEventListener('keydown', displayKeyPress)
 }
 
-// Initialize event listeners when the DOM is loaded
-if (typeof window !== 'undefined') {
-  document.addEventListener('DOMContentLoaded', setupEventListeners)
-}
+//AUTO ATTACH-
+document.addEventListener('DOMContentLoaded', setupEventListeners)
 
+//EXPORT 
 module.exports = {
   changeBackgroundColor,
   resetBackgroundColor,
   displayKeyPress,
   displayUserInput,
-  setupEventListeners,
+  setupEventListeners
 }
